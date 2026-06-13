@@ -1,0 +1,44 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment variables
+.env
+.env.*
+
+# Datasets
+data/
+
+# Training artifacts
+checkpoints/
+results/
+
+# Experiment logs
+logs/
+runs/
+outputs/
+wandb/
+mlruns/
+
+# Model weights
+*.pt
+*.pth
+*.ckpt
+*.h5
+
+# IDE
+.vscode/
+.idea/
+
+

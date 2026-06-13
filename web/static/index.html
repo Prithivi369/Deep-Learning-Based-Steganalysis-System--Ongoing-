@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Steganography Detection Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-icon">&#9681;</span>
+          <span class="logo-text">StegoLab</span>
+        </div>
+        <nav class="tab-nav">
+          <button class="tab-btn active" data-tab="encode">Encode</button>
+          <button class="tab-btn" data-tab="detect">Detect</button>
+          <button class="tab-btn" data-tab="analyze">Analyze</button>
+          <button class="tab-btn" data-tab="research">Research</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="main">
+
+      <!-- ── Tab 1: Encode ─────────────────────────────────────────── -->
+      <section class="tab-panel active" id="tab-encode">
+        <div class="panel-header">
+          <h2>Hide a Message</h2>
+          <p>Embed secret text into an image using LSB, PVD, or Hamming steganography.</p>
+        </div>
+        <div class="card-row">
+          <div class="card">
+            <label class="drop-zone" id="encode-drop">
+              <input type="file" id="encode-file" accept="image/*" hidden />
+              <span class="drop-icon">&#128247;</span>
+              <span class="drop-label">Drop cover image or click to browse</span>
+              <img id="encode-preview" class="preview-img" />
+            </label>
+          </div>
+          <div class="card settings-card">
+            <label class="field-label">Secret Message</label>
+            <textarea id="encode-message" class="text-area" rows="5" placeholder="Enter the text you want to hide..."></textarea>
+            <div class="capacity-bar-wrap">
+              <div class="capacity-label">Capacity used: <span id="cap-used">—</span></div>
+              <div class="capacity-track"><div class="capacity-fill" id="cap-fill"></div></div>
+            </div>
+            <label class="field-label">Method</label>
+            <div class="method-selector">
+              <button class="method-btn active" data-method="lsb">LSB</button>
+              <button class="method-btn" data-method="pvd">PVD</button>
+              <button class="method-btn" data-method="hamming">Hamming</button>
+            </div>
+            <button class="action-btn" id="encode-btn">
+              <span class="btn-text">Encode &amp; Download</span>
+              <span class="spinner hidden"></span>
+            </button>
+            <div class="error-msg hidden" id="encode-error"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Tab 2: Detect ─────────────────────────────────────────── -->
+      <section class="tab-panel" id="tab-detect">
+        <div class="panel-header">
+          <h2>Detect Steganography</h2>
+          <p>Upload an image to classify it as clean or stego using a trained EfficientNet model.</p>
+        </div>
+        <div class="card-row">
+          <div class="card">
+            <label class="drop-zone" id="detect-drop">
+              <input type="file" id="detect-file" accept="image/*" hidden />
+              <span class="drop-icon">&#128269;</span>
+              <span class="drop-label">Drop image or click to browse</span>
+              <img id="detect-preview" class="preview-img" />
+            </label>
+          </div>
+          <div class="card settings-card">
+            <label class="field-label">Model</label>
+            <select class="select" id="detect-model">
+              <option value="E5">E5 — Multi-class (7 categories)</option>
+              <option value="E1">E1 — Binary: Clean vs DCT</option>
+              <option value="E2">E2 — Binary: Clean vs FFT</option>
+              <option value="E3">E3 — Binary: Clean vs LSB</option>
+              <option value="E4">E4 — Binary: Clean vs PVD</option>
+              <option value="E6">E6 — Cross-tool: LSB</option>
+              <option value="E7">E7 — Cross-tool: PVD</option>
+            </select>
+            <button class="action-btn" id="detect-btn">
+              <span class="btn-text">Classify Image</span>
+              <span class="spinner hidden"></span>
+            </button>
+            <div class="error-msg hidden" id="detect-error"></div>
+            <div class="result-card hidden" id="detect-result">
+              <div class="result-label">Prediction</div>
+              <div class="result-class" id="result-class">—</div>
+              <div class="result-confidence" id="result-confidence"></div>
+              <div class="prob-bars" id="prob-bars"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Tab 3: Analyze ────────────────────────────────────────── -->
+      <section class="tab-panel" id="tab-analyze">
+        <div class="panel-header">
+          <h2>Pixel Difference Analysis</h2>
+          <p>Compare an original and stego image — visualize where bits were changed.</p>
+        </div>
+        <div class="card-row triple">
+          <div class="card">
+            <label class="drop-zone" id="orig-drop">
+              <input type="file" id="orig-file" accept="image/*" hidden />
+              <span class="drop-icon">&#128444;</span>
+              <span class="drop-label">Original image</span>
+              <img id="orig-preview" class="preview-img" />
+            </label>
+          </div>
+          <div class="card">
+            <label class="drop-zone" id="stego-drop">
+              <input type="file" id="stego-file" accept="image/*" hidden />
+              <span class="drop-icon">&#128274;</span>
+              <span class="drop-label">Stego image</span>
+              <img id="stego-preview" class="preview-img" />
+            </label>
+          </div>
+          <div class="card analyze-controls">
+            <label class="field-label">Amplification (&times;<span id="amp-val">10</span>)</label>
+            <input type="range" id="amp-slider" min="1" max="200" value="10" class="slider" />
+            <button class="action-btn" id="analyze-btn">
+              <span class="btn-text">Generate Heatmap</span>
+              <span class="spinner hidden"></span>
+            </button>
+            <div class="error-msg hidden" id="analyze-error"></div>
+            <div class="heatmap-wrap hidden" id="heatmap-wrap">
+              <div class="field-label">Difference Heatmap</div>
+              <img id="heatmap-img" class="heatmap-img" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Tab 4: Research ───────────────────────────────────────── -->
+      <section class="tab-panel" id="tab-research">
+        <div class="panel-header">
+          <h2>Experiment Results</h2>
+          <p>Benchmark results across 7 experiments — binary, multi-class, and cross-tool generalization.</p>
+        </div>
+        <div class="research-loading" id="research-loading">Loading results…</div>
+        <div class="research-error hidden" id="research-error"></div>
+        <div class="research-content hidden" id="research-content">
+          <div class="card results-table-card">
+            <h3>Summary</h3>
+            <table class="results-table" id="results-table">
+              <thead>
+                <tr>
+                  <th>Experiment</th>
+                  <th>Type</th>
+                  <th>Accuracy</th>
+                  <th>Macro F1</th>
+                  <th>Classes</th>
+                </tr>
+              </thead>
+              <tbody id="results-tbody"></tbody>
+            </table>
+          </div>
+          <div class="card chart-card">
+            <h3>F1 Score by Experiment</h3>
+            <div class="bar-chart" id="bar-chart"></div>
+          </div>
+          <div class="best-model-card card" id="best-model-card"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

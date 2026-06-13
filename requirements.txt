@@ -1,0 +1,10 @@
+torch
+torchvision
+Pillow
+opencv-python
+scikit-learn
+tqdm
+matplotlib
+flask
+imageio
+skorch
